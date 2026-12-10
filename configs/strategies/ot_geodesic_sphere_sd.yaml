@@ -1,0 +1,7 @@
+name: ot_geodesic_sphere_sd
+n_eigenfunctions: 200
+metric_type: biharmonic
+tau: 1.0
+eps: 0.05
+iter_budget: 200
+batch_size: 1024

@@ -1,0 +1,10 @@
+# Attribution and third-party materials
+
+Creative Commons Attribution–NonCommercial 4.0 International (CC BY-NC 4.0) applies to the authors’ original source code, numerical results in `paper_results/`, trained RCFM checkpoints in `checkpoints/`, and synthetic inputs in `replay_inputs/`. When sharing or adapting these materials for noncommercial purposes, credit the GeoSliM authors, link to the license, and indicate any changes. The license text is included in [LICENSE](LICENSE). [Official license](https://creativecommons.org/licenses/by-nc/4.0/)
+
+- The velocity network in `src/models/fmogg_model.py` implements the time-dependent MLP and tangent projection described by Ricky T. Q. Chen and Yaron Lipman in *Flow Matching on General Geometries*, using JAX and Flax. The upstream PyTorch project is by Meta Platforms, Inc. and affiliates and is licensed under CC BY-NC 4.0. [Upstream project](https://github.com/facebookresearch/riemannian-fm) · [Upstream license](https://github.com/facebookresearch/riemannian-fm/blob/main/LICENSE)
+- The SidechainNet preparation program consumes the CASP12 thinning-30 dataset from Jonathan King and David Koes. Cite *SidechainNet: An All-Atom Protein Structure Dataset for Machine Learning*. The download is provided by the dataset authors. [SidechainNet](https://github.com/jonathanking/sidechainnet)
+- The AG News preparation program downloads the text-classification splits and the BAAI English BGE encoder. Cite the dataset and model when using those inputs. Article text and pretrained BGE weights are obtained from their providers. [AG News dataset](https://huggingface.co/datasets/fancyzhx/ag_news) · [BGE model card](https://huggingface.co/BAAI/bge-large-en-v1.5)
+- The files in `checkpoints/` are the selected **GeoSliM-paper RCFM models**, including its baselines. The arrays in `replay_inputs/` are synthetic sphere and torus endpoints. These are distinct from third-party datasets and pretrained text-encoder weights.
+
+Third-party materials and separately installed packages retain their respective notices and terms.

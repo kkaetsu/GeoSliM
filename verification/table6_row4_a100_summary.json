@@ -1,0 +1,51 @@
+{
+  "protocol_id": "min_compute_matched_pareto_gpuwsl_v1",
+  "scope": {
+    "sample_size": 8192,
+    "law_ids": [
+      "sphere_vmf2vmf",
+      "torus_lrwg2lrwg"
+    ],
+    "sphere_l": 512,
+    "torus_l": 128,
+    "blocks": 12,
+    "slices": 3840
+  },
+  "solver": {
+    "deployed": "circular_1d_ot coarse-to-fine defaults",
+    "reference": "circular_1d_ot_cyclic_chunked exhaustive cyclic shifts",
+    "exact_shift_chunk": 128,
+    "jax_version": "0.11.0",
+    "devices": [
+      "cuda:0"
+    ]
+  },
+  "archived_differences": {
+    "endpoint_receipt_mismatches": 6,
+    "final_selection_mismatches": 0,
+    "candidate_disagreement_mismatches": 0,
+    "candidate_cost_delta_mismatches": 0
+  },
+  "receipt_identity_check": {
+    "passed_blocks": 6,
+    "max_abs_endpoint_cost_delta": 5.7417548013916075e-06
+  },
+  "per_slice_disagreement": {
+    "slices_with_any_disagreement": 2,
+    "total_slices": 3840,
+    "assignment_disagreements": 16384,
+    "total_slice_assignments": 31457280,
+    "fraction": 0.0005208333333333333
+  },
+  "final_selected_coupling": {
+    "changed_blocks": 0,
+    "total_blocks": 12,
+    "assignment_changes": 0
+  },
+  "endpoint_cost_change": {
+    "mean_delta": 0.0,
+    "max_abs_delta": 0.0,
+    "max_abs_relative_delta": 0.0
+  },
+  "report_line": "Saved main blocks (N=8192; sphere L=512, torus L=128; 3,840 slices): per-slice disagreement=2/3840 slices (16384/31457280 assignments); final selected coupling changes=0/12 blocks (0 assignments); endpoint-cost change max|delta|=0.000e+00, max relative |delta|=0.000e+00."
+}

@@ -1,0 +1,5 @@
+name: rfm
+n_eigenfunctions: 200
+metric_type: biharmonic
+tau: 1.0
+batch_size: 512

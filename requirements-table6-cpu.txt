@@ -1,0 +1,5 @@
+# Install separately from the flow environment (Python 3.12).
+jax==0.8.2
+jaxlib==0.8.2
+numpy==2.4.6
+scipy==1.15.3

@@ -1,0 +1,71 @@
+strategy:
+  name: torus_character_slice_min
+  n_eigenfunctions: 20
+  metric_type: biharmonic
+  tau: 1.0
+  character_sampler: random_walk
+  secondary_iters: 8
+  iter_budget: 512
+  batch_size: 512
+dataset:
+  name: sidechainnet_phi_psi_window_512d
+  manifold_type: torus
+  dataset_type: cached_torus_windows
+  dim: 512
+  expected_split_sizes:
+    train: 7302
+    val: 901
+    test: 923
+  n_eigenfunctions: 200
+  source_dataset: sidechainnet
+  source_distribution: uniform
+  target_distribution: empirical_torsion_windows
+  window_length: 256
+  stride: 64
+  max_windows_per_chain: 8
+  angle_names:
+  - phi
+  - psi
+  split_level: chain
+  cache_filename: sidechainnet_phi_psi_window_512d.npz
+training:
+  n_steps: 500000
+  batch_size: 1024
+  learning_rate: 0.0001
+  eval_dense_until: 1250
+  eval_interval_dense: 1250
+  eval_interval_sparse: 12500
+  ema_decay: 0.999
+  mesh_nsteps: 300
+  mesh_time_eps: 1.0e-05
+  velocity_type: spectral
+  use_bfloat16: true
+  gradient_checkpointing: true
+  fresh_source_each_step: true
+  fresh_wrapped_target_each_step: false
+  early_stop_after: 100000
+  early_stop_patience: 5
+  select_best_checkpoint: true
+  best_checkpoint_metric: w2_distance
+  optimizer: adamw
+  weight_decay: 0.0
+  grad_clip: 10.0
+  scheduler: none
+evaluation:
+  div_mode_training: exact
+  div_mode_final: exact
+  compute_nll_training: false
+  compute_nll_final: true
+  compute_w2_training: true
+  compute_w2_final: true
+  w2_max_samples: 1024
+  compute_initial_baselines: true
+  num_steps: 300
+  precision_mode: standard
+  val_batch_size: 128
+model:
+  d_model: 512
+  num_layers: 6
+  fourier: null
+experiment:
+  seed: 42

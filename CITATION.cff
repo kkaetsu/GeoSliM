@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use GeoSliM, please cite the paper below."
+title: GeoSliM
+type: software
+license: CC-BY-NC-4.0
+authors:
+  - family-names: Kaetsu
+    given-names: Kento
+  - family-names: Isobe
+    given-names: Noboru
+  - family-names: Imaizumi
+    given-names: Masaaki
+preferred-citation:
+  type: article
+  title: Circularly Sliced Transport Couplings for Riemannian Flow Matching
+  authors:
+    - family-names: Kaetsu
+      given-names: Kento
+    - family-names: Isobe
+      given-names: Noboru
+    - family-names: Imaizumi
+      given-names: Masaaki
+  journal: arXiv
+  year: 2026
+  url: https://arxiv.org/abs/2612.01362
+  doi: 10.48550/arXiv.2612.01362

@@ -1,0 +1,92 @@
+{
+  "jax_version": "0.8.2",
+  "devices": [
+    "TFRT_CPU_0"
+  ],
+  "rows": [
+    {
+      "manifold": "sphere",
+      "N": 1024,
+      "L_per_seed": 32,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "directions_total": 96,
+      "matching_disagreement_mean": 0.0,
+      "matching_disagreement_max": 0.0,
+      "cost_abs_error_mean": 0.0,
+      "cost_abs_error_max": 0.0,
+      "cost_rel_error_mean": 0.0,
+      "cost_rel_error_max": 0.0,
+      "coarse_runtime_ms_mean": 10.77682209822039,
+      "coarse_runtime_ms_sd": 0.49465950143970905,
+      "exact_runtime_ms_mean": 11.089605558663607,
+      "exact_runtime_ms_sd": 1.451458289179638
+    },
+    {
+      "manifold": "sphere",
+      "N": 8192,
+      "L_per_seed": 32,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "directions_total": 96,
+      "matching_disagreement_mean": 0.0,
+      "matching_disagreement_max": 0.0,
+      "cost_abs_error_mean": 0.0,
+      "cost_abs_error_max": 0.0,
+      "cost_rel_error_mean": 0.0,
+      "cost_rel_error_max": 0.0,
+      "coarse_runtime_ms_mean": 131.8662113044411,
+      "coarse_runtime_ms_sd": 11.348184148970548,
+      "exact_runtime_ms_mean": 526.7392611441512,
+      "exact_runtime_ms_sd": 106.65580934110885
+    },
+    {
+      "manifold": "torus",
+      "N": 1024,
+      "L_per_seed": 32,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "directions_total": 96,
+      "matching_disagreement_mean": 0.0,
+      "matching_disagreement_max": 0.0,
+      "cost_abs_error_mean": 0.0,
+      "cost_abs_error_max": 0.0,
+      "cost_rel_error_mean": 0.0,
+      "cost_rel_error_max": 0.0,
+      "coarse_runtime_ms_mean": 10.525977766762177,
+      "coarse_runtime_ms_sd": 0.5052546955139724,
+      "exact_runtime_ms_mean": 12.64681116056939,
+      "exact_runtime_ms_sd": 1.9558991399855532
+    },
+    {
+      "manifold": "torus",
+      "N": 8192,
+      "L_per_seed": 32,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "directions_total": 96,
+      "matching_disagreement_mean": 0.0,
+      "matching_disagreement_max": 0.0,
+      "cost_abs_error_mean": 0.0,
+      "cost_abs_error_max": 0.0,
+      "cost_rel_error_mean": 0.0,
+      "cost_rel_error_max": 0.0,
+      "coarse_runtime_ms_mean": 127.58794999681413,
+      "coarse_runtime_ms_sd": 2.744116429890729,
+      "exact_runtime_ms_mean": 477.9845750580231,
+      "exact_runtime_ms_sd": 53.79876268528664
+    }
+  ]
+}

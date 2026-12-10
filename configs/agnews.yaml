@@ -1,0 +1,67 @@
+strategy:
+  name: geodesic_slice_sd_min
+  n_eigenfunctions: 200
+  metric_type: diffusion
+  tau: 0.03
+  secondary_iters: 100
+  eps: 0.05
+  iter_budget: 512
+  tau_temperature: 1.0
+  batch_size: 512
+dataset:
+  name: ag_news_bge_business_to_sports
+  manifold_type: sphere
+  dataset_type: cached_sphere_embeddings
+  dim: 1024
+  n_samples: 27000
+  expected_split_sizes:
+    train: ${..n_samples}
+    val: 3000
+    test: 1900
+  n_eigenfunctions: 200
+  original_dataset: fancyzhx/ag_news
+  embedding_model: BAAI/bge-large-en-v1.5
+  source_label: Business
+  target_label: Sports
+  source_label_id: 2
+  target_label_id: 1
+  source_distribution: empirical
+  cache_filename: ag_news_bge_large_en_v1_5_business_to_sports.npz
+  norm_atol: 1.0e-05
+training:
+  n_steps: 500000
+  batch_size: 1024
+  learning_rate: 0.0001
+  eval_dense_until: 1250
+  eval_interval_dense: 1250
+  eval_interval_sparse: 12500
+  ema_decay: 0.999
+  mesh_nsteps: 300
+  mesh_time_eps: 1.0e-05
+  velocity_type: spectral
+  use_bfloat16: true
+  gradient_checkpointing: true
+  fresh_source_each_step: false
+  fresh_wrapped_target_each_step: false
+  early_stop_after: 100000
+  early_stop_patience: 5
+  select_best_checkpoint: true
+  best_checkpoint_metric: w2_distance
+evaluation:
+  div_mode_training: exact
+  div_mode_final: exact
+  compute_nll_training: false
+  compute_nll_final: false
+  compute_w2_training: true
+  compute_w2_final: true
+  w2_max_samples: 2048
+  compute_initial_baselines: true
+  num_steps: 300
+  precision_mode: standard
+  val_batch_size: 128
+model:
+  d_model: 512
+  num_layers: 6
+  fourier: null
+experiment:
+  seed: 42

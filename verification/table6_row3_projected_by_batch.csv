@@ -1,0 +1,13 @@
+manifold,N,seed,directions,slices_with_any_disagreement,max_assignment_disagreement,max_returned_cost_difference,max_realized_cost_difference,approximate_selected_slice,exhaustive_selected_slice,final_assignment_changes
+sphere,1024,0,32,0,0.0,0.0,0.0,2,2,0
+sphere,1024,1,32,0,0.0,0.0,0.0,10,10,0
+sphere,1024,2,32,0,0.0,0.0,0.0,22,22,0
+sphere,8192,0,32,0,0.0,0.0,0.0,2,2,0
+sphere,8192,1,32,0,0.0,0.0,0.0,10,10,0
+sphere,8192,2,32,0,0.0,0.0,0.0,22,22,0
+torus,1024,0,32,0,0.0,0.0,0.0,28,28,0
+torus,1024,1,32,0,0.0,0.0,0.0,19,19,0
+torus,1024,2,32,0,0.0,0.0,0.0,9,9,0
+torus,8192,0,32,0,0.0,0.0,0.0,28,28,0
+torus,8192,1,32,0,0.0,0.0,0.0,8,8,0
+torus,8192,2,32,0,0.0,0.0,0.0,9,9,0

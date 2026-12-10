@@ -1,0 +1,7 @@
+# Standalone Python 3.11 environment for preparing AG News embeddings.
+numpy==1.26.4
+datasets==3.6.0
+pyarrow==20.0.0
+sentence-transformers==6.3.0
+transformers==5.26.0
+torch==2.15.0
