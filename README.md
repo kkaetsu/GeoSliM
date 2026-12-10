@@ -17,10 +17,10 @@ This lightweight checkout includes the code and CSVs for plotting the published 
 ```sh
 git clone --branch v1.0.0 --depth 1 --filter=blob:none --sparse https://github.com/kkaetsu/GeoSliM.git
 cd GeoSliM
-git sparse-checkout set src paper_results configs
+git sparse-checkout set src paper_results configs prepare
 ```
 
-From the repository root, install pandas and Matplotlib and generate the figures on CPU.
+The checkout uses the paper's `v1.0.0` release. Follow the [online README](https://github.com/kkaetsu/GeoSliM#readme) for updated instructions. From the repository root, install pandas and Matplotlib and generate the figures on CPU.
 
 ```sh
 python3.11 -m venv .venv-plots
@@ -35,7 +35,7 @@ If you later need the full experiment files, run `git sparse-checkout disable` i
 
 ## Match two point clouds
 
-From the repository root, set up the CPU environment once.
+Start with the [lightweight checkout](#plot-the-published-results) or a full clone. From the repository root, set up the CPU environment once.
 
 ```sh
 python3.11 -m venv .venv
@@ -61,6 +61,20 @@ PYTHON
 ```
 
 The target indices are `[1, 2, 0]`, and the mean squared geodesic distance is `0.02`.
+
+For points on a sphere, use two arrays of shape `(N, D)` with one unit vector per row. The sphere matcher also pairs `x[i]` with `y[p[i]]`. The string `"sphere_vmf2vmf"` is the experiment label used to derive the random key for the slices. [How the experiments call the sphere matcher](https://github.com/kkaetsu/GeoSliM/blob/v1.0.0/src/timing.py#L133-L146) · [Sphere matcher](src/strategies/geodesic_slice_sd.py)
+
+```sh
+PYTHONPATH=src JAX_PLATFORMS=cpu python - <<'PYTHON'
+import jax.numpy as jnp
+from timing import geoslim_call
+
+x = jnp.eye(3)
+y = x[jnp.array([2, 0, 1])]
+match = geoslim_call("sphere", "sphere_vmf2vmf", x, y, seed=42, slices=8)
+print(match().tolist())  # [1, 2, 0]
+PYTHON
+```
 
 ## Run a small end-to-end example
 
@@ -120,14 +134,16 @@ python src/run.py evaluate --device gpu --task lrwg --method geoslim --seed 42 -
 
 Compare `test_w2` and `test_coord_snll` in `outputs/test-lrwg-42/results.json` with the `GeoSliM-RCFM`, seed 42 row of the [Table 2 CSV](paper_results/table2_lrwg_test_metrics.csv). The field `test_w2_n_samples` gives the number of points from each distribution used to compute test W₂. Omit `--seed` to evaluate seeds 42–46 in one invocation with a fresh output directory. Each seed then has its own subdirectory.
 
-For a real-data task, [prepare its cache](prepare/README.md), then run one of the commands below. Use `--method sinkhorn` to evaluate hardened Sinkhorn on any task or `--method independent` for independent pairing on LRWG. Choose a new output directory for each method.
+For a real-data task, [prepare its cache](prepare/README.md), then run one of the commands below. In a lightweight checkout, fetch the weights for the task and method you choose, for example `git sparse-checkout add checkpoints/sidechain/geoslim` or `git sparse-checkout add checkpoints/agnews/geoslim`. Use `--method sinkhorn` to evaluate hardened Sinkhorn on any task or `--method independent` for independent pairing on LRWG. Choose a new output directory for each method.
 
 ```sh
 python src/run.py evaluate --task sidechain --method geoslim --data-dir data --output outputs/test-sidechain
 python src/run.py evaluate --task agnews --method geoslim --data-dir data --output outputs/test-agnews
 ```
 
-To evaluate your own checkpoint, add `--checkpoint path/to/checkpoint.msgpack` and specify its `--seed`. Use the same profile, task, method, and inputs as in training. For released weights, the program checks the task, method, seed, and paper profile against the manifest, including when the file has been copied or renamed. Each evaluation writes `config.yaml` and records the weights’ SHA-256 in `results.json` as `checkpoint_sha256`. For released weights it also records the path relative to `checkpoints/` as `checkpoint_manifest_file`. [A100 checkpoint comparison by seed](verification/heldout_checkpoint_replay.csv)
+To evaluate your own checkpoint, add `--checkpoint path/to/checkpoint.msgpack` and specify its `--seed`. Use the same profile, task, method, and inputs as in training. The evaluator also reads `checkpoints/manifest.csv` to identify released weights, including renamed copies. If the manifest is missing from your lightweight checkout, fetch it with `git sparse-checkout add --skip-checks checkpoints/manifest.csv`.
+
+For released weights, the program checks the task, method, seed, and paper profile against the manifest. Each evaluation writes `config.yaml` and records the weights’ SHA-256 in `results.json` as `checkpoint_sha256`. For released weights it also records the path relative to `checkpoints/` as `checkpoint_manifest_file`. [A100 checkpoint comparison by seed](verification/heldout_checkpoint_replay.csv)
 
 ## Repository layout
 

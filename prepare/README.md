@@ -1,6 +1,8 @@
 # Prepare the real data
 
-Run the commands from the repository root. For SidechainNet, activate the [CPU experiment environment](../README.md#match-two-point-clouds). AG News uses the separate encoder environment below. These inputs are used for full SidechainNet and AG News runs and for evaluating their released checkpoints. The [CPU example](../README.md#run-a-small-end-to-end-example) uses generated inputs by default.
+Run the commands from the repository root. If your lightweight checkout is missing the `prepare/` directory, run `git sparse-checkout add prepare` before downloading either dataset.
+
+For SidechainNet, activate the [CPU experiment environment](../README.md#match-two-point-clouds). AG News uses the separate encoder environment below. These inputs are used for full SidechainNet and AG News runs and for evaluating their released checkpoints. The [CPU example](../README.md#run-a-small-end-to-end-example) uses generated inputs by default.
 
 ## SidechainNet
 
