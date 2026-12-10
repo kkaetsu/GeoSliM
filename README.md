@@ -12,7 +12,15 @@ GeoSliM pairs source and target samples on each circular slice, then selects the
 
 ## Plot the published results
 
-Run the following commands from the repository root. Plotting uses the bundled CSVs and runs on CPU. It requires only pandas and Matplotlib.
+To plot the figures from the published measurements, a lightweight checkout of the plotting code and CSVs is enough. If you already have the repository, skip to the Python commands below.
+
+```sh
+git clone --branch v1.0.0 --depth 1 --filter=blob:none --sparse https://github.com/kkaetsu/GeoSliM.git
+cd GeoSliM
+git sparse-checkout set src paper_results
+```
+
+From the repository root, install pandas and Matplotlib and generate the figures on CPU.
 
 ```sh
 python3.11 -m venv .venv-plots
@@ -23,7 +31,7 @@ python src/plot_paper_figures.py --output-dir outputs/figures
 
 Open `outputs/figures/Fig2.pdf` to see coupling construction time and endpoint cost on the sphere and torus. The same command writes the learning curves (`Fig3a.pdf`, `Fig3b.pdf`, `Fig4.pdf`) and the batch-size comparison (`Fig5.pdf`). Choose a new output directory each time. [Plotting code](src/plot_paper_figures.py) · [Measurements and aggregation rules](paper_results/README.md)
 
-For plots from new measurements, use the [timing-to-figure commands](REPRODUCTION_NOTES.md#plot-new-timing-measurements) or the [training-history-to-figure commands](REPRODUCTION_NOTES.md#plot-new-training-histories).
+If you later need the full experiment files, run `git sparse-checkout disable` in the lightweight checkout. For plots from new measurements, use the [timing-to-figure commands](REPRODUCTION_NOTES.md#plot-new-timing-measurements) or the [training-history-to-figure commands](REPRODUCTION_NOTES.md#plot-new-training-histories).
 
 ## Match two point clouds
 
@@ -35,7 +43,7 @@ python3.11 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Each row of `x` and `y` is a point on a flat two-dimensional torus, expressed as two angles in radians. GeoSliM draws `L` circular slices and returns a permutation `p`: source point `x[i]` is paired with target point `y[p[i]]`. This example calls the same random-walk matcher as the torus experiments. [Matcher](src/rw_matching.py)
+Use two arrays `x` and `y`, both of shape `(N, 2)`. Each row represents one point on the flat two-dimensional torus, with both angles in radians. GeoSliM draws `L` circular slices and returns a permutation `p` that pairs source point `x[i]` with target point `y[p[i]]`. This example calls the same random-walk matcher as the torus experiments. [Matcher](src/rw_matching.py)
 
 ```sh
 PYTHONPATH=src JAX_PLATFORMS=cpu python - <<'PYTHON'
