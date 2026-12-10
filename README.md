@@ -15,12 +15,12 @@ GeoSliM pairs source and target samples on each circular slice, then selects the
 This lightweight checkout includes the code and CSVs for plotting the published results, along with the settings for the small CPU example below. If you already have the repository, skip to the Python commands below.
 
 ```sh
-git clone --branch v1.0.0 --depth 1 --filter=blob:none --sparse https://github.com/kkaetsu/GeoSliM.git
+git clone --branch v1.0.1 --depth 1 --filter=blob:none --sparse https://github.com/kkaetsu/GeoSliM.git
 cd GeoSliM
 git sparse-checkout set src paper_results configs prepare
 ```
 
-The checkout uses the paper's `v1.0.0` release. Follow the [online README](https://github.com/kkaetsu/GeoSliM#readme) for updated instructions. From the repository root, install pandas and Matplotlib and generate the figures on CPU.
+This checkout uses `v1.0.1`, which checks that the two point clouds passed to the torus matcher have the same shape. To check out the original paper release, use `--branch v1.0.0` in the command above. From the repository root, install pandas and Matplotlib and generate the figures on CPU.
 
 ```sh
 python3.11 -m venv .venv-plots

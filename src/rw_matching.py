@@ -53,7 +53,9 @@ def key_seed(key):
     return int.from_bytes(np.asarray(jax.random.key_data(key),dtype="<u4").tobytes(),"little")
 
 
-def timed_walk(x,y,seed,count):
+def timed_walk(x, y, seed, count):
+    if x.shape != y.shape:
+        raise ValueError(f"Source and target must have the same shape, got {x.shape} and {y.shape}")
     pool = sample_walk_characters(seed,count,x.shape[-1])
     if needs_exact_phases(pool):
         return select_phases(x,y,exact_phases(np.asarray(x),pool),exact_phases(np.asarray(y),pool))
