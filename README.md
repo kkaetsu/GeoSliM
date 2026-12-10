@@ -20,7 +20,7 @@ cd GeoSliM
 git sparse-checkout set src paper_results configs prepare tests
 ```
 
-To check out the original paper release, use `--branch v1.0.0` in the command above. From the repository root, install pandas and Matplotlib and generate the figures on CPU.
+This checkout pins the code to `v1.0.2`. Follow the [online README](https://github.com/kkaetsu/GeoSliM#readme) for the current instructions. To check out the original paper release, use `--branch v1.0.0` in the command above. From the repository root, install pandas and Matplotlib and generate the figures on CPU.
 
 ```sh
 python3.11 -m venv .venv-plots
@@ -95,7 +95,7 @@ Open `outputs/smoke-cpu/verification.json`. Its `flows` array records the device
 | --- | --- | --- |
 | Figure 1 · How GeoSliM constructs a coupling | [Method schematic in the paper](https://arxiv.org/html/2612.01362v1#S3.F1) | This is a diagram of the method. |
 | Figures 2 and 5 · Coupling cost and time (Appendix G.2) | [Batch-level CSV](paper_results/figures2_5_coupling_by_batch.csv) · [solver checks](paper_results/README.md#solver-validation-appendix-g2) | [Plot the measurements](#plot-the-published-results) or [repeat the timing experiment](REPRODUCTION_NOTES.md#timing-and-endpoint-batches-figures-2-and-5-appendix-g2). |
-| Figures 3 and 4 · Validation curves | [Per-seed curves](paper_results/figures3_4_validation_by_seed.csv) · [plotted means](paper_results/figures3_4_validation_means.csv) | [Plot against training time or updates](#plot-the-published-results). The [results guide](paper_results/README.md#validation-learning-curves) explains the time axis and averaging. |
+| Figures 3 and 4 · Validation curves | [Per-seed curves](paper_results/figures3_4_validation_by_seed.csv) · [plotted means](paper_results/figures3_4_validation_means.csv) | [Plot the published curves](#plot-the-published-results) or [plot new training histories](REPRODUCTION_NOTES.md#plot-new-training-histories). The [results guide](paper_results/README.md#validation-learning-curves) explains the time axis and averaging. |
 | Table 1 · SidechainNet endpoint costs | [Per-seed costs](paper_results/table1_endpoint_costs.csv) | [Reconstruct a cell](paper_results/README.md#check-one-table-1-entry) or [rerun the four slicing methods](REPRODUCTION_NOTES.md#sidechainnet-endpoint-costs-table-1). |
 | Table 2 · Synthetic torus flows (Appendix H.1) | [Test metrics](paper_results/table2_lrwg_test_metrics.csv) · [validation and stopping records](paper_results/README.md#lrwg-early-stopping-appendix-h1) | [Evaluate a checkpoint](#evaluate-the-published-checkpoints) or [train all three methods](REPRODUCTION_NOTES.md#train-the-flows). |
 | Tables 3 and 4 · Real-data flows (Appendix G.1) | [Test metrics by seed](paper_results/tables3_4_real_data_test_metrics.csv) · [time to selected checkpoint](paper_results/tables3_4_selected_time_components.csv) | For test metrics, [prepare the data](prepare/README.md) and [evaluate a checkpoint](#evaluate-the-published-checkpoints). For elapsed time, [sum the recorded setup, training, and validation times](REPRODUCTION_NOTES.md#time-to-the-selected-flow-checkpoint-tables-3-and-4). Table 4 pairs the AG News runs by seed. |

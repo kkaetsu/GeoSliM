@@ -25,6 +25,8 @@ Compare `excess_percent` in each output row with `excess_cost_percent` in the ma
 
 ## Timing and endpoint batches (Figures 2 and 5, Appendix G.2)
 
+If you used the lightweight checkout, run `git sparse-checkout add replay_inputs/table6` to fetch the fixed inputs (about 768 MiB) before repeating the timing experiment. You can [plot the published measurements](README.md#plot-the-published-results) using the CSVs already in the lightweight checkout.
+
 Use the [CUDA 12 experiment environment](README.md#experiment-environment) and one CPU thread per numerical library. The original measurements used an NVIDIA A100-SXM4 40 GB. The first command reproduces the batch size used in Figure 2. For Figure 5, run both commands on the same machine.
 
 ```sh
@@ -140,7 +142,9 @@ done
 JAX_PLATFORMS=cpu python src/validate_principal.py --output-dir outputs/table6/row3-projected
 ```
 
-**Row 4, large-batch replay.** Use a separate Python 3.12 environment on a CUDA 12 host. The driver checks original endpoint arrays against the manifest and independently verifies that the coarse-to-fine solution reproduces the archived endpoint cost in each batch. It writes per-candidate and per-batch comparisons. The original large-batch replay used an NVIDIA GeForce RTX 3060 on CUDA with JAX 0.11.0. The six sphere pools contain 512 Haar frames each. The six torus pools contain 128 directions each from the archived geometric-shell diagnostic. The timing and flow experiments use the random-walk torus sampler.
+**Row 4, large-batch replay.** If you used the lightweight checkout, run `git sparse-checkout add replay_inputs/table6` to fetch the fixed inputs (about 768 MiB). Use a separate Python 3.12 environment on a CUDA 12 host.
+
+The driver checks original endpoint arrays against the manifest and independently verifies that the coarse-to-fine solution reproduces the archived endpoint cost in each batch. It writes per-candidate and per-batch comparisons. The original large-batch replay used an NVIDIA GeForce RTX 3060 on CUDA with JAX 0.11.0. The six sphere pools contain 512 Haar frames each. The six torus pools contain 128 directions each from the archived geometric-shell diagnostic. The timing and flow experiments use the random-walk torus sampler.
 
 ```sh
 python3.12 -m venv .venv-replay
