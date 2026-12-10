@@ -106,6 +106,9 @@ def compute_geodesic_slice_sd_min_matching(
     Returns:
         matching: (N,) ambient空間コスト最小方向のマッチングインデックス (int32)
     """
+    if source.shape != target.shape:
+        raise ValueError(f"Source and target must have the same shape, got {source.shape} and {target.shape}")
+
     # 統一シグネチャ: 本戦略では未使用
     del geom_dict, spectral_weights, n_eigenfunctions, secondary_iters
     del weight_type, eps, tau_temperature

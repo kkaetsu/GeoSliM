@@ -1,5 +1,17 @@
 # Reproduction checks
 
+## Matcher regression tests
+
+Set up and activate the [CPU environment](README.md#match-two-point-clouds). The lightweight checkout includes `tests/`. If you previously omitted it from a sparse checkout of this version, run `git sparse-checkout add tests`.
+
+Run the tests from the repository root.
+
+```sh
+PYTHONPATH=src JAX_PLATFORMS=cpu python -m unittest discover -s tests -v
+```
+
+The tests check that the torus and sphere matchers reject inputs with different point counts or coordinate dimensions, and that the sphere matcher recovers a known permutation.
+
 ## Endpoint-cost table
 
 A fresh run on the fixed SidechainNet General and Pre-Pro pools reproduced all eight entries in the paper's torsion-angle table, including the sample standard deviations. Each cell below is the normalized empirical-OT excess cost in percent across seeds 0–4, with 128 candidates per method.

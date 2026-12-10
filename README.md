@@ -15,12 +15,12 @@ GeoSliM pairs source and target samples on each circular slice, then selects the
 This lightweight checkout includes the code and CSVs for plotting the published results, along with the settings for the small CPU example below. If you already have the repository, skip to the Python commands below.
 
 ```sh
-git clone --branch v1.0.1 --depth 1 --filter=blob:none --sparse https://github.com/kkaetsu/GeoSliM.git
+git clone --branch v1.0.2 --depth 1 --filter=blob:none --sparse https://github.com/kkaetsu/GeoSliM.git
 cd GeoSliM
-git sparse-checkout set src paper_results configs prepare
+git sparse-checkout set src paper_results configs prepare tests
 ```
 
-This checkout uses `v1.0.1`, which checks that the two point clouds passed to the torus matcher have the same shape. To check out the original paper release, use `--branch v1.0.0` in the command above. From the repository root, install pandas and Matplotlib and generate the figures on CPU.
+To check out the original paper release, use `--branch v1.0.0` in the command above. From the repository root, install pandas and Matplotlib and generate the figures on CPU.
 
 ```sh
 python3.11 -m venv .venv-plots
@@ -62,7 +62,7 @@ PYTHON
 
 The target indices are `[1, 2, 0]`, and the mean squared geodesic distance is `0.02`.
 
-For points on a sphere, use two arrays of shape `(N, D)` with one unit vector per row. The sphere matcher also pairs `x[i]` with `y[p[i]]`. The string `"sphere_vmf2vmf"` is the experiment label used to derive the random key for the slices. [How the experiments call the sphere matcher](https://github.com/kkaetsu/GeoSliM/blob/v1.0.0/src/timing.py#L133-L146) · [Sphere matcher](src/strategies/geodesic_slice_sd.py)
+For points on a sphere, use two arrays of shape `(N, D)` with one unit vector per row. The sphere matcher also pairs `x[i]` with `y[p[i]]`. The string `"sphere_vmf2vmf"` is the experiment label used to derive the random key for the slices. The helper `geoslim_call` returns a function so the experiments can time the matching step. Call `match()` to obtain the permutation. [How the experiments call the sphere matcher](src/timing.py#L133-L146) · [Sphere matcher](src/strategies/geodesic_slice_sd.py)
 
 ```sh
 PYTHONPATH=src JAX_PLATFORMS=cpu python - <<'PYTHON'
@@ -75,6 +75,8 @@ match = geoslim_call("sphere", "sphere_vmf2vmf", x, y, seed=42, slices=8)
 print(match().tolist())  # [1, 2, 0]
 PYTHON
 ```
+
+Both matchers raise `ValueError` if the source and target shapes differ. [Run the CPU regression tests](VERIFICATION.md#matcher-regression-tests)
 
 ## Run a small end-to-end example
 
