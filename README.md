@@ -12,12 +12,12 @@ GeoSliM pairs source and target samples on each circular slice, then selects the
 
 ## Plot the published results
 
-To plot the figures from the published measurements, a lightweight checkout of the plotting code and CSVs is enough. If you already have the repository, skip to the Python commands below.
+This lightweight checkout includes the code and CSVs for plotting the published results, along with the settings for the small CPU example below. If you already have the repository, skip to the Python commands below.
 
 ```sh
 git clone --branch v1.0.0 --depth 1 --filter=blob:none --sparse https://github.com/kkaetsu/GeoSliM.git
 cd GeoSliM
-git sparse-checkout set src paper_results
+git sparse-checkout set src paper_results configs
 ```
 
 From the repository root, install pandas and Matplotlib and generate the figures on CPU.
