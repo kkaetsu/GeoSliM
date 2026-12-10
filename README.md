@@ -112,6 +112,8 @@ The [experiment instructions](REPRODUCTION_NOTES.md) cover the endpoint-cost com
 
 All 35 validation-selected checkpoints are listed by task, method, seed, and update in the [checkpoint manifest](checkpoints/manifest.csv). To evaluate a single model, activate the [GPU environment](#experiment-environment) and start with the synthetic torus task.
 
+If you used the lightweight checkout, run `git sparse-checkout add checkpoints/lrwg/geoslim` to download the weights for this example.
+
 ```sh
 python src/run.py evaluate --device gpu --task lrwg --method geoslim --seed 42 --output outputs/test-lrwg-42
 ```
